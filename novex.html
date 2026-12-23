@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVEX</title>
+    <link rel="stylesheet" href="./css/novex.css">
+</head>
+<body>
+    <header>
+        <h1>NOVEX</h1>
+        <p>SMART BILLING SYSTEM</p>
+    </header>
+    <main class="billing-container">
+         <section class="customer-section">
+            <h2>CUSTMOER DETAILS</h2>
+            <label for="customer">CUSTOMER NAME</label>
+            <input type="text" id="customer" placeholder="ENTER CUSTOMER NAME">
+            <label for="membership">MEMBERSHIP CARDS</label>
+            <select id="membership">
+                <option value="none">NO MEMBERSHIP</option>
+                <option value="gold">GOLD</option>
+                <option value="silver">SILVER</option>
+                <option value="platinum">PLATINUM</option>
+            </select>
+         </section>
+         <section class="items-section">
+            <h2>SHOPPING ITEMS</h2>
+            <div class="items-input">
+                <input type="text" id="item-name"placeholder="ITEM NAME">
+                <input type="number"id="price"placeholder="PRICE">
+                <input type="number"id="quantity" placeholder="QUANTITY">
+                <button id="add-item">ADD ITEM +</button>
+            </div>
+            <table>
+                  <thead>
+                      <tr>
+                        <th>ITEM</th>
+                        <th>PRICE</th>
+                        <th>QUANTITY</th>
+                        <th>TOTAL</th>
+                      </tr>
+                  </thead>
+
+             <tbody id="item-list"></tbody>
+            </table>
+         </section>
+             <section class="bill-section">
+                      <h2>BILLING SUMMARY</h2>
+                      <p>Subtotal=₹<span id="subtotal">0.00</span></p>
+                      <p>Discount=₹<span id="discount">0.00</span></p>
+                      <h3>Final amount=₹<span id="final-amount">0.00</span></h3>
+                      <button id="generate-bill">GENERATE BILL</button>
+             </section>
+    </main>
+    <footer>
+        <p>2026 NOVEX BILLING | ALL RIGHTS RESERVED</p>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
