@@ -1,0 +1,161 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+body{
+    background:#080808;
+    color: white;
+    font-family: Arial,sans-serif;
+}
+/*HEADER*/
+header{
+    text-align: center;
+    padding: 30px;
+    border-bottom: 2px solid #292929;
+}
+header h1{
+    font-size: 42px;
+    color:  #d4af37;
+    letter-spacing:5px ;
+}
+header p{
+    margin-top:8px ;
+    color:#888 ;
+    letter-spacing:3px ;
+}
+/* MAIN CONATAINER*/
+.billing-container{
+    width: 85%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+/*SECTIONS*/
+section {
+    background: #111;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+}    
+/* LABELS */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #aaa;
+}
+/* INPUTS */
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #080808;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 6px;
+    outline: none;
+}
+input:focus,
+select:focus {
+    border-color: #d4af37;
+}
+/* ITEM INPUTS */
+
+.item-inputs {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+}
+.item-inputs input {
+    margin-bottom: 0;
+}
+/* BUTTONS */
+
+button {
+    background: #d4af37;
+    color: black;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover {
+    background: #f1d36b;
+    transform: translateY(-2px);
+}
+#add-item {
+    grid-column: 1 / -1;
+}
+/* TABLE */
+
+table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+}
+
+th {
+    color: #d4af37;
+    background: #1b1b1b;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #292929;
+}
+
+/* BILL SUMMARY */
+
+.bill-section p {
+    margin: 15px 0;
+    color: #bbb;
+}
+
+.bill-section h3 {
+    margin: 25px 0;
+    padding: 20px;
+    background: #1b1b1b;
+    border-left: 3px solid #d4af37;
+    color: #d4af37;
+}
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+    border-top: 1px solid #292929;
+    font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .billing-container {
+        width: 95%;
+    }
+
+    .item-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
