@@ -18,6 +18,7 @@ const discountDisplay = document.getElementById("discount");
 const finalAmountDisplay = document.getElementById("final-amount");
 
 const generateButton = document.getElementById("generate-bill");
+
 console.log("Add button:", addButton);
 console.log("Item name:", itemNameInput);
 console.log("Price:", priceInput);
@@ -25,7 +26,9 @@ console.log("Quantity:", quantityInput);
 console.log("Item table:", itemList);
 
 
-addButton.addEventListener("click", function () {
+// ADD ITEM BUTTON
+
+addButton.addEventListener("click", function() {
 
     const itemName = itemNameInput.value.trim();
     const price = Number(priceInput.value);
@@ -79,8 +82,12 @@ addButton.addEventListener("click", function () {
 });
 
 
+// MEMBERSHIP CHANGE
+
 membershipInput.addEventListener("change", updateBill);
 
+
+// BILL PREVIEW
 
 function updateBill() {
 
@@ -117,7 +124,9 @@ function updateBill() {
 }
 
 
-generateButton.addEventListener("click", function () {
+// GENERATE BILL - PYTHON FLASK BACKEND
+
+generateButton.addEventListener("click", async function () {
 
     const customerName = customerInput.value.trim();
 
@@ -131,14 +140,47 @@ generateButton.addEventListener("click", function () {
         return;
     }
 
-    updateBill();
+    try {
 
-    alert(
-        "NOVEX BILL GENERATED SUCCESSFULLY!\n\n" +
-        "Customer: " + customerName + "\n" +
-        "Subtotal: ₹" + subtotalDisplay.textContent + "\n" +
-        "Discount: ₹" + discountDisplay.textContent + "\n" +
-        "Final Amount: ₹" + finalAmountDisplay.textContent
-    );
+        const response = await fetch("/calculate", {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                customer: customerName,
+                items: items,
+                membership: membershipInput.value
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Bill calculation failed!");
+        }
+
+        const result = await response.json();
+
+        // Update bill preview
+        subtotalDisplay.textContent = result.subtotal.toFixed(2);
+        discountDisplay.textContent = result.discount.toFixed(2);
+        finalAmountDisplay.textContent = result.final_amount.toFixed(2);
+
+        result.items = items;
+result.membership = membershipInput.value;
+
+sessionStorage.setItem("novexBill", JSON.stringify(result));
+
+window.location.href = "/receipt";
+    }
+
+    catch (error) {
+
+        alert("Server error! Check Flask terminal.");
+
+        console.error(error);
+
+    }
 
 });
