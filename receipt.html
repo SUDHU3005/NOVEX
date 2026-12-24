@@ -1,0 +1,234 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVEX - Bill Receipt</title>
+
+    <style>
+
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .receipt {
+            max-width: 650px;
+            margin: auto;
+            background: #1c1c1c;
+            padding: 30px;
+            border: 2px solid gold;
+            border-radius: 12px;
+        }
+
+        h1, h2 {
+            color: gold;
+            text-align: center;
+        }
+
+        .info {
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border-bottom: 1px solid #555;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            color: gold;
+        }
+
+        .summary {
+            margin-top: 25px;
+            text-align: right;
+            line-height: 2;
+        }
+
+        .final {
+            color: gold;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 12px 25px;
+            background: gold;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media print {
+
+            body {
+                background: white;
+                color: black;
+            }
+
+            .receipt {
+                background: white;
+                color: black;
+                border: 1px solid black;
+            }
+
+            h1, h2, th, .final {
+                color: black;
+            }
+
+            button {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>NOVEX</h1>
+
+    <h2>BILL RECEIPT</h2>
+
+    <div class="info">
+
+        <p><strong>Customer:</strong> <span id="customer"></span></p>
+
+        <p><strong>Membership:</strong> <span id="membership"></span></p>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="items"></tbody>
+
+    </table>
+
+    <div class="summary">
+
+        <p>Subtotal: ₹<span id="subtotal"></span></p>
+
+        <p>
+    Discount (<span id="discount-rate"></span>%):
+    ₹<span id="discount"></span>
+</p>
+        <p class="final">
+            Final Amount: ₹<span id="final"></span>
+        </p>
+
+    </div>
+
+    <h2>Thank You For Shopping!</h2>
+
+    <button onclick="window.print()">PRINT BILL</button>
+
+    <button onclick="window.location.href='/'">BACK TO NOVEX</button>
+
+</div>
+
+
+
+<script>
+    const bill = JSON.parse(sessionStorage.getItem("novexBill"));
+
+    if (!bill) {
+        alert("No bill data found! Please generate a bill first.");
+        window.location.href = "/";
+    } else {
+
+        document.getElementById("customer").textContent =
+            bill.customer || "Guest";
+
+        document.getElementById("membership").textContent =
+            String(bill.membership ?? "No Card").toUpperCase();
+
+        const subtotal = Number(bill.subtotal || 0);
+        const discount = Number(bill.discount || 0);
+        const finalAmount = Number(bill.final_amount || 0);
+
+        const discountRate = subtotal > 0
+            ? (discount / subtotal) * 100
+            : 0;
+
+        document.getElementById("subtotal").textContent =
+            subtotal.toFixed(2);
+
+        document.getElementById("discount").textContent =
+            discount.toFixed(2);
+
+        document.getElementById("discount-rate").textContent =
+            discountRate.toFixed(0);
+
+        document.getElementById("final").textContent =
+            finalAmount.toFixed(2);
+
+        const itemTable = document.getElementById("items");
+
+        if (Array.isArray(bill.items)) {
+
+            bill.items.forEach(function(item) {
+
+                const row = document.createElement("tr");
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = item.name || item.item_name || "Item";
+
+                const priceCell = document.createElement("td");
+                priceCell.textContent =
+                    "₹" + Number(item.price || 0).toFixed(2);
+
+                const quantityCell = document.createElement("td");
+                quantityCell.textContent = item.quantity || 0;
+
+                const totalCell = document.createElement("td");
+                totalCell.textContent =
+                    "₹" + (
+                        Number(item.price || 0) *
+                        Number(item.quantity || 0)
+                    ).toFixed(2);
+
+                row.appendChild(nameCell);
+                row.appendChild(priceCell);
+                row.appendChild(quantityCell);
+                row.appendChild(totalCell);
+
+                itemTable.appendChild(row);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
