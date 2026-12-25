@@ -14,7 +14,7 @@ def home():
 # LOAD CSS
 @app.route("/css/novex.css")
 def load_css():
-    return send_from_directory("css", "novex.css")
+    return send_from_directory(".", "novex.css")
 
 
 # LOAD JAVASCRIPT
